@@ -1,7 +1,2 @@
-data "external" "cloudflare-creds" {
-  program = ["cat", "secrets/decrypted/cloudflare.json"]
-}
-
-provider "cloudflare" {
-  api_token = data.external.cloudflare-creds.result.api_token
-}
+# The API token comes from the CLOUDFLARE_API_TOKEN environment variable (a GitHub secret in CI).
+provider "cloudflare" {}
