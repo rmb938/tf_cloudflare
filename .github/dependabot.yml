@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Bumps the actions used by the workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # Bumps provider versions in required_providers.
+  - package-ecosystem: terraform
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      terraform:
+        patterns:
+          - "*"
+    ignore:
+      # The cloudflare 2.x -> 4/5 upgrade needs a newer Terraform and resource
+      # changes, so it is done by hand. Drop this once that upgrade is merged.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
