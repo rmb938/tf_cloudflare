@@ -1,6 +1,6 @@
 terraform {
-  # Credentials come from GOOGLE_OAUTH_ACCESS_TOKEN (set by the workflows via Workload Identity
-  # Federation).
+  # Credentials come from GOOGLE_APPLICATION_CREDENTIALS (in CI, the Workload Identity Federation
+  # file written by google-github-actions/auth).
   backend "gcs" {
     bucket = "rmb-lab-tf_cloudflare"
   }
