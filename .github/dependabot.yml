@@ -19,8 +19,3 @@ updates:
       terraform:
         patterns:
           - "*"
-    ignore:
-      # The cloudflare 2.x -> 4/5 upgrade needs a newer Terraform and resource
-      # changes, so it is done by hand. Drop this once that upgrade is merged.
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
